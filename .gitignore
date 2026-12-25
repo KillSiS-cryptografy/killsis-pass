@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+build/
+dist/
+*.spec.bak
+vault.kpass
+vault.kpass.bak.*
+config.json
+*.csv

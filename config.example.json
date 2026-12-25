@@ -1,0 +1,68 @@
+{
+  "vault_path": "vault.kpass",
+  "backup_keep": 5,
+  "auto_lock_seconds": 300,
+  "clipboard_clear_seconds": 20,
+  "password_env": "KPASS_PASSWORD",
+  "kdf": {
+    "name": "argon2id",
+    "iterations": 3,
+    "lanes": 4,
+    "memory_kib": 65536,
+    "scrypt_n": 32768,
+    "scrypt_r": 8,
+    "scrypt_p": 1,
+    "salt_bytes": 16
+  },
+  "generator": {
+    "length": 20,
+    "lower": true,
+    "upper": true,
+    "digits": true,
+    "symbols": true,
+    "symbol_set": "!@#$%^&*()-_=+[]{};:,.?",
+    "avoid_ambiguous": true,
+    "passphrase_words": 5,
+    "passphrase_separator": "-",
+    "wordlist_path": "words.txt"
+  },
+  "totp": {
+    "digits": 6,
+    "period": 30,
+    "algorithm": "sha1"
+  },
+  "audit": {
+    "min_length": 12,
+    "min_score": 60,
+    "old_days": 365,
+    "hibp_enabled": false,
+    "hibp_url": "https://api.pwnedpasswords.com/range/",
+    "hibp_timeout": 8
+  },
+  "common_passwords": [
+    "123456",
+    "123456789",
+    "password",
+    "qwerty",
+    "abc123",
+    "letmein",
+    "admin",
+    "welcome",
+    "monkey",
+    "dragon",
+    "football",
+    "iloveyou",
+    "12345678",
+    "12345",
+    "123123",
+    "sunshine",
+    "princess",
+    "solo",
+    "starwars",
+    "whatever",
+    "freedom",
+    "trustno1",
+    "killsis",
+    "zerobyte"
+  ]
+}
