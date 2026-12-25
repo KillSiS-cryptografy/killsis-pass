@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+      - name: Run tests
+        run: python tests/test_kpass.py
+      - name: Build exe
+        run: python -m PyInstaller --clean --noconfirm killsis-pass.spec
+      - name: Smoke test
+        run: |
+          .\dist\killsis-pass.exe gen --length 16
+          .\dist\killsis-pass.exe --help
+      - name: Stage files
+        run: |
+          Copy-Item config.example.json dist\config.json
+          Copy-Item words.txt dist\words.txt
+          Copy-Item README.md dist\README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: killsis-pass-windows
+          path: dist/
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/killsis-pass.exe
+            dist/config.json
+            dist/words.txt
